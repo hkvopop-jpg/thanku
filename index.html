@@ -1,0 +1,57 @@
+<div style="display:flex; justify-content:center; padding: 1rem 0;">
+<div style="width:340px; background:linear-gradient(180deg, var(--color-background-primary), var(--color-background-secondary)); border:0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-xl); padding: 1.5rem; text-align:center; position:relative; overflow:hidden;">
+
+<div id="hearts" style="position:absolute; inset:0; pointer-events:none;"></div>
+
+<div style="font-size:48px; margin-bottom:8px;" id="bigheart">🌷</div>
+<h2 style="margin:0 0 4px;">Hey, you</h2>
+<p style="color:var(--color-text-secondary); font-size:14px; margin:0 0 16px;">made this little thing for you</p>
+
+<div style="background:var(--color-background-info); color:var(--color-text-info); border-radius:var(--border-radius-lg); padding:12px; font-size:14px; margin-bottom:16px; font-family: var(--font-serif);">
+"कुछ कुछ होता है, तुम नहीं समझोगे..." 🎶
+</div>
+
+<button id="playbtn" style="width:100%; margin-bottom:10px;"><i class="ti ti-player-play" aria-hidden="true" style="margin-right:6px;"></i>play a little tune</button>
+
+<div style="display:flex; gap:8px; justify-content:center; margin-bottom:12px;">
+<button onclick="msg('Talking to you is my favorite part of the day ✨')" style="flex:1;">aww</button>
+<button onclick="msg('You always brighten the room 🌷')" style="flex:1;">sweet</button>
+<button onclick="msg('Just wanted to put a smile on your face 😊')" style="flex:1;">smile</button>
+</div>
+
+<p id="output" style="font-size:14px; color:var(--color-text-info); font-weight:500; min-height:20px;"></p>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+<script>
+function msg(t){ document.getElementById('output').textContent = t; document.getElementById('bigheart').textContent = '🌷'; }
+
+document.getElementById('playbtn').onclick = async function(){
+  await Tone.start();
+  const synth = new Tone.Synth().toDestination();
+  const notes = ["E4","G4","A4","G4","E4","D4","E4","G4","A4","C5","B4","A4","G4"];
+  const now = Tone.now();
+  notes.forEach((n,i)=> synth.triggerAttackRelease(n, "8n", now + i*0.3));
+  msg('🎶 a little tune for you 🎶');
+};
+
+const heartsDiv = document.getElementById('hearts');
+function spawnHeart(){
+  const h = document.createElement('div');
+  h.textContent = ['🌷','✨','🦋','🌸'][Math.floor(Math.random()*4)];
+  h.style.position='absolute';
+  h.style.left = Math.random()*100 + '%';
+  h.style.bottom = '0';
+  h.style.fontSize = (12+Math.random()*14)+'px';
+  h.style.transition = 'transform 3s linear, opacity 3s linear';
+  heartsDiv.appendChild(h);
+  requestAnimationFrame(()=>{
+    h.style.transform = 'translateY(-300px)';
+    h.style.opacity = '0';
+  });
+  setTimeout(()=>h.remove(), 3000);
+}
+setInterval(spawnHeart, 600);
+</script>
